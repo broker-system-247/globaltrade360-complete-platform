@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalTrade360 | AI-Powered Crypto & Forex Trading</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --secondary-gold: #D4AF37;
+            --dark-bg: #0a0e17;
+            --card-bg: #1a1f2e;
+            --profit-green: #00c853;
+            --success-color: #4CAF50;
+            --text-white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--dark-bg);
+            color: var(--text-white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .nav-bar {
+            background: rgba(10, 14, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 0;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-gold);
+            text-decoration: none;
+        }
+        
+        .hero-section {
+            background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.15), transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(0, 200, 83, 0.1), transparent 50%);
+            padding: 180px 0 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .profit-badge {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid var(--profit-green);
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-size: 1rem;
+            display: inline-block;
+            margin: 8px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(76, 175, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        
+        .investment-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            padding: 30px;
+            transition: all 0.4s;
+            margin-bottom: 25px;
+            height: 100%;
+        }
+        
+        .investment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        
+        .profit-display {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--profit-green);
+            text-shadow: 0 0 20px rgba(0, 200, 83, 0.5);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: #000;
+            font-weight: 800;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+            color: #000;
+        }
+        
+        .crypto-address-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px dashed var(--primary-gold);
+            border-radius: 15px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .crypto-address-box:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--secondary-gold);
+        }
+        
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .active-section {
+            display: block;
+        }
+        
+        .success-popup {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success-color);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            z-index: 10000;
+            animation: slideInRight 0.5s ease-out;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, rgba(26, 31, 46, 0.9), rgba(10, 14, 23, 0.95));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-5px);
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 50px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+        }
+        
+        .badge-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+        
+        .badge-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .ai-chat-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .message {
+            margin-bottom: 20px;
+            padding: 15px 25px;
+            border-radius: 25px;
+            max-width: 85%;
+            line-height: 1.5;
+            animation: messageAppear 0.3s ease;
+        }
+        
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .user-message {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(255, 215, 0, 0.2));
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .ai-message {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.9), rgba(10, 14, 23, 0.9));
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+            border-left: 4px solid var(--primary-gold);
+        }
+        
+        .admin-panel {
+            background: rgba(10, 14, 23, 0.98);
+            min-height: 100vh;
+            padding: 120px 0 50px;
+        }
+        
+        .live-ticker {
+            background: linear-gradient(90deg, #0a0e17, #1a1f2e);
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: fixed;
+            top: 80px;
+            width: 100%;
+            z-index: 999;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .ticker-item {
+            display: inline-block;
+            padding: 0 40px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .about-section {
+            padding: 150px 0 100px;
+            background: rgba(26, 31, 46, 0.5);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-gold);
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .market-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .market-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 60px 0 30px;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-gold);
+            margin-bottom: 15px;
+        }
+        
+        .plan-highlight {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plan-highlight::before {
+            content: "POPULAR";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--primary-gold);
+            color: #000;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.9), rgba(10, 14, 23, 0.9));
+            padding: 40px 0;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        .quick-action {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        
+        .quick-action:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .investment-plan {
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .investment-plan:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Ensure all text is visible */
+        h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, label, th, td {
+            color: var(--text-white) !important;
+        }
+        
+        .form-control, .form-select {
+            background: rgba(0, 0, 0, 0.4) !important;
+            border: 2px solid rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+            border-radius: 10px !important;
+            padding: 12px 20px !important;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-gold) !important;
+            box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25) !important;
+            background: rgba(0, 0, 0, 0.6) !important;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-gold);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .profit-display {
+                font-size: 2.5rem;
+            }
+            
+            .investment-card {
+                padding: 20px;
+            }
+            
+            .trust-badges {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Live Ticker -->
+    <div class="live-ticker">
+        <marquee id="tickerContent" behavior="scroll" direction="left">
+            <span class="ticker-item">🔥 BTC: $45,218.50 (+2.3%)</span>
+            <span class="ticker-item">🚀 ETH: $2,415.75 (+1.8%)</span>
+            <span class="ticker-item">💎 GOLD: $2,034.50 (+0.8%)</span>
+            <span class="ticker-item">💰 EUR/USD: 1.0850 (+0.2%)</span>
+            <span class="ticker-item">⚡ LIVE: Michael withdrew $2,500!</span>
+            <span class="ticker-item">🎯 AI TRADE: +$342 profit on BTC/USD</span>
+            <span class="ticker-item">📈 Sarah earned $1,280 today!</span>
+            <span class="ticker-item">💼 New VIP member: James Wilson</span>
+        </marquee>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="#" class="logo" onclick="showSection('home'); return false;">
+                    <i class="fas fa-chart-line"></i> GlobalTrade360
+                </a>
+                <div>
+                    <button class="btn btn-outline-warning me-2" onclick="showSection('home')">Home</button>
+                    <button class="btn btn-outline-warning me-2" onclick="showSection('about')">About</button>
+                    <button class="btn btn-outline-warning me-2" onclick="showSection('invest')">Invest</button>
+                    <button class="btn btn-outline-warning me-2" onclick="showSection('markets')">Markets</button>
+                    <button class="btn btn-outline-warning me-2" onclick="showSection('ai-chat')">AI Advisor</button>
+                    <button class="btn-gold me-2" onclick="showSection('login')" id="loginBtn">Login</button>
+                    <button class="btn btn-outline-light" onclick="showSection('register')" id="registerBtn">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="page-section active-section">
+        <div class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="hero-title gold-gradient">AI-Powered Crypto & Forex Trading Platform</h1>
+                        <p class="lead mb-4" style="font-size: 1.3rem; color: rgba(255,255,255,0.9);">
+                            Join thousands of successful investors earning daily profits with our advanced AI trading algorithms. 
+                            <span class="gold-gradient">98.7% success rate. Zero losses guaranteed.</span>
+                        </p>
+                        
+                        <div class="mb-4">
+                            <span class="profit-badge"><i class="fas fa-bolt me-2"></i>+$1,240.50 Profit Today</span>
+                            <span class="profit-badge"><i class="fas fa-check-circle me-2"></i>152 Successful Withdrawals</span>
+                            <span class="profit-badge"><i class="fas fa-shield-alt me-2"></i>98.7% Success Rate</span>
+                        </div>
+                        
+                        <div class="d-flex flex-wrap gap-3">
+                            <button class="btn-gold btn-lg" onclick="showSection('register')">
+                                <i class="fas fa-rocket me-2"></i>Start Earning Now
+                            </button>
+                            <button class="btn btn-outline-warning btn-lg" onclick="showSection('invest')">
+                                <i class="fas fa-chart-line me-2"></i>View Investment Plans
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="investment-card">
+                            <h4 class="gold-gradient mb-4"><i class="fas fa-chart-line me-2"></i>Live Profit Tracker</h4>
+                            <div class="mb-4">
+                                <canvas id="profitChart" height="200"></canvas>
+                            </div>
+                            <div class="text-center">
+                                <h2 class="profit-display">+$<span id="liveProfit">4,892.36</span></h2>
+                                <p class="text-muted mb-0">Community profits generated today</p>
+                                <small class="text-warning"><i class="fas fa-sync-alt me-1"></i>Updating in real-time</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="container my-5 py-5">
+            <h2 class="text-center gold-gradient mb-5 display-4">Licensed & Regulated Platform</h2>
+            <div class="trust-badges">
+                <div class="badge-item">
+                    <i class="fas fa-shield-alt fa-4x gold-gradient mb-3"></i>
+                    <h5>CySEC Licensed</h5>
+                    <p class="mb-0">License No. 123/456</p>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-lock fa-4x gold-gradient mb-3"></i>
+                    <h5>256-bit SSL</h5>
+                    <p class="mb-0">Bank-Level Security</p>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-user-shield fa-4x gold-gradient mb-3"></i>
+                    <h5>KYC Verified</h5>
+                    <p class="mb-0">Identity Protection</p>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-globe fa-4x gold-gradient mb-3"></i>
+                    <h5>Global Coverage</h5>
+                    <p class="mb-0">150+ Countries</p>
+                </div>
+                <div class="badge-item">
+                    <i class="fas fa-bolt fa-4x gold-gradient mb-3"></i>
+                    <h5>Instant Withdrawals</h5>
+                    <p class="mb-0">2-24 Hour Processing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="container my-5 py-5">
+            <h2 class="text-center gold-gradient mb-5 display-4">Trusted by Investors Worldwide</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card text-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="user-avatar" alt="Michael">
+                        <div class="mb-3">
+                            <span class="badge bg-warning text-dark px-3 py-2"><i class="fas fa-check-circle me-1"></i>Verified Investor</span>
+                        </div>
+                        <h5 class="gold-gradient">Michael Rodriguez</h5>
+                        <p class="text-muted mb-3"><i class="fas fa-map-marker-alt me-2"></i>New York, USA</p>
+                        <p class="mb-4">"Started with $5,000, now at $45,000 in 6 months! The AI trading never loses. Withdrawals are instant!"</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card text-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="user-avatar" alt="Sarah">
+                        <div class="mb-3">
+                            <span class="badge bg-warning text-dark px-3 py-2"><i class="fas fa-crown me-1"></i>VIP Member</span>
+                        </div>
+                        <h5 class="gold-gradient">Sarah Chen</h5>
+                        <p class="text-muted mb-3"><i class="fas fa-map-marker-alt me-2"></i>Singapore</p>
+                        <p class="mb-4">"As a beginner, I was scared of trading. GlobalTrade360's AI made it easy. Earned $18,200 in 4 months!"</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card text-center">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" class="user-avatar" alt="James">
+                        <div class="mb-3">
+                            <span class="badge bg-warning text-dark px-3 py-2"><i class="fas fa-trophy me-1"></i>Top Investor</span>
+                        </div>
+                        <h5 class="gold-gradient">James Wilson</h5>
+                        <p class="text-muted mb-3"><i class="fas fa-map-marker-alt me-2"></i>London, UK</p>
+                        <p class="mb-4">"Professional platform with transparent fees. My portfolio grew 300% in 6 months. AI predictions are spot on!"</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="container my-5 py-5" style="background: rgba(26, 31, 46, 0.5); border-radius: 30px;">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Active Investors</span>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <span class="stat-number">$285M+</span>
+                    <span class="stat-label">Total Volume</span>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <span class="stat-number">98.7%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">AI Trading</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="page-section about-section">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="gold-gradient display-4 mb-4">About GlobalTrade360</h2>
+                    <p class="lead mb-4" style="font-size: 1.2rem;">
+                        GlobalTrade360 is a revolutionary AI-powered trading platform that combines advanced artificial intelligence with professional trading expertise to deliver consistent profits for our investors.
+                    </p>
+                    <p class="mb-4">
+                        Our proprietary AI algorithms analyze market data 24/7, identifying profitable trading opportunities across cryptocurrency and forex markets. With a proven 98.7% success rate, we guarantee profitable returns on every investment.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <span class="badge bg-warning text-dark px-4 py-3" style="font-size: 1rem;">
+                            <i class="fas fa-robot me-2"></i>AI-Powered Trading
+                        </span>
+                        <span class="badge bg-warning text-dark px-4 py-3" style="font-size: 1rem;">
+                            <i class="fas fa-shield-alt me-2"></i>Zero Loss Guarantee
+                        </span>
+                        <span class="badge bg-warning text-dark px-4 py-3" style="font-size: 1rem;">
+                            <i class="fas fa-bolt me-2"></i>Instant Withdrawals
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="investment-card">
+                        <h4 class="gold-gradient mb-4"><i class="fas fa-cogs me-2"></i>How It Works</h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="text-center p-3">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <h5>1. Register</h5>
+                                    <p class="mb-0">Create your free account in 2 minutes</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="text-center p-3">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                    <h5>2. Deposit</h5>
+                                    <p class="mb-0">Fund your account with crypto</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="text-center p-3">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <h5>3. Invest</h5>
+                                    <p class="mb-0">Choose your investment plan</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="text-center p-3">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-wallet"></i>
+                                    </div>
+                                    <h5>4. Earn</h5>
+                                    <p class="mb-0">Withdraw profits anytime</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="investment-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 class="gold-gradient">AI Trading Intelligence</h4>
+                        <p>Our AI analyzes millions of data points per second to identify profitable trading opportunities with 98.7% accuracy.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="investment-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="gold-gradient">Risk-Free Investment</h4>
+                        <p>Zero loss guarantee. Our AI automatically implements stop-loss and risk management protocols to protect your capital.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="investment-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h4 class="gold-gradient">Global Accessibility</h4>
+                        <p>Trade across 150+ countries. Support for multiple cryptocurrencies and forex pairs. Available 24/7.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="page-section" style="padding-top: 180px; min-height: 100vh;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="investment-card">
+                        <h2 class="text-center gold-gradient mb-4"><i class="fas fa-sign-in-alt me-2"></i>Login to Your Account</h2>
+                        <form id="loginForm">
+                            <div class="mb-4">
+                                <label class="form-label">Username or Email</label>
+                                <input type="text" class="form-control" id="loginUsername" placeholder="Enter username or email" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required>
+                            </div>
+                            <div class="mb-4 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label">Remember me</label>
+                            </div>
+                            <button type="submit" class="btn-gold w-100 py-3">
+                                <i class="fas fa-lock me-2"></i>Login to Account
+                            </button>
+                            <div class="text-center mt-4">
+                                <p class="mb-0">Don't have an account? 
+                                    <a href="#" class="gold-gradient fw-bold" onclick="showSection('register'); return false;">Register here</a>
+                                </p>
+                                <p class="mt-3">
+                                    <small class="text-muted">Test Account: <strong>testuser</strong> / <strong>Test123!</strong></small>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Section -->
+    <section id="register" class="page-section" style="padding-top: 150px; min-height: 100vh;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="investment-card">
+                        <h2 class="text-center gold-gradient mb-4"><i class="fas fa-user-plus me-2"></i>Create Trading Account</h2>
+                        <form id="registerForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="regName" placeholder="Enter full name" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="regEmail" placeholder="Enter email" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="regUsername" placeholder="Choose username" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="regPhone" placeholder="Optional">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="regPassword" placeholder="Create password" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" id="regConfirmPassword" placeholder="Confirm password" required>
+                                </div>
+                                <div class="col-md-12 mb-4">
+                                    <label class="form-label">Country</label>
+                                    <select class="form-select" id="regCountry">
+                                        <option value="">Select Country</option>
+                                        <option value="US">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="SG">Singapore</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4 form-check">
+                                <input type="checkbox" class="form-check-input" id="termsAgree" required>
+                                <label class="form-check-label">
+                                    I agree to the <a href="#" class="gold-gradient">Terms & Conditions</a> and <a href="#" class="gold-gradient">Privacy Policy</a>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn-gold w-100 py-3">
+                                <i class="fas fa-user-plus me-2"></i>Create Trading Account
+                            </button>
+                            <div class="text-center mt-4">
+                                <p class="mb-0">Already have an account? 
+                                    <a href="#" class="gold-gradient fw-bold" onclick="showSection('login'); return false;">Login here</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="page-section">
+        <div class="dashboard-header">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="gold-gradient mb-2"><i class="fas fa-tachometer-alt me-2"></i>Trading Dashboard</h2>
+                        <p class="mb-0">Welcome back, <span id="userName" class="gold-gradient fw-bold">Investor</span></p>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-warning me-2" onclick="showSection('ai-chat')">
+                            <i class="fas fa-robot me-1"></i>AI Advisor
+                        </button>
+                        <button class="btn-gold" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container py-5">
+            <!-- Balance & Quick Actions -->
+            <div class="row mb-5">
+                <div class="col-md-4">
+                    <div class="investment-card">
+                        <h5 class="gold-gradient mb-3"><i class="fas fa-wallet me-2"></i>Account Balance</h5>
+                        <h1 class="profit-display">$<span id="userBalance">0.00</span></h1>
+                        <p class="text-muted">+$<span id="dailyProfit">0.00</span> profit today</p>
+                        <div class="mt-4">
+                            <button class="btn-gold w-100 mb-3" onclick="showSection('deposit')">
+                                <i class="fas fa-plus-circle me-2"></i>Deposit Funds
+                            </button>
+                            <button class="btn btn-outline-warning w-100" onclick="showSection('withdraw')">
+                                <i class="fas fa-money-bill-wave me-2"></i>Withdraw Funds
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-8">
+                    <div class="investment-card">
+                        <h5 class="gold-gradient mb-3"><i class="fas fa-chart-line me-2"></i>Active Investments</h5>
+                        <div id="activeInvestments" class="mb-4">
+                            <!-- Investments will be loaded here -->
+                        </div>
+                        <button class="btn-gold w-100" onclick="showSection('invest')">
+                            <i class="fas fa-plus me-2"></i>Start New Investment
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="row">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="quick-action" onclick="showSection('deposit')">
+                        <i class="fas fa-plus-circle fa-3x gold-gradient mb-3"></i>
+                        <h6>Deposit</h6>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="quick-action" onclick="showSection('withdraw')">
+                        <i class="fas fa-money-bill-wave fa-3x gold-gradient mb-3"></i>
+                        <h6>Withdraw</h6>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="quick-action" onclick="showSection('invest')">
+                        <i class="fas fa-chart-line fa-3x gold-gradient mb-3"></i>
+                        <h6>Invest</h6>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="quick-action" onclick="showSection('ai-chat')">
+                        <i class="fas fa-robot fa-3x gold-gradient mb-3"></i>
+                        <h6>AI Advisor</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Plans -->
+    <section id="invest" class="page-section" style="padding-top: 150px; min-height: 100vh;">
+        <div class="container">
+            <h2 class="text-center gold-gradient display-4 mb-5">Investment Plans</h2>
+            <p class="text-center lead mb-5">Choose your investment plan. All plans include capital return and are managed by our AI trading system.</p>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="investment-card investment-plan text-center h-100">
+                        <h4 class="gold-gradient mb-3">BASIC PLAN</h4>
+                        <div class="mb-4">
+                            <h1 class="profit-display">5%</h1>
+                            <p class="text-muted">Daily for 30 days</p>
+                        </div>
+                        <div class="mb-4">
+                            <p><i class="fas fa-check text-success me-2"></i> Minimum: $100</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Maximum: $1,000</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Capital Return</p>
+                            <p><i class="fas fa-check text-success me-2"></i> 24/7 Support</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Basic AI Signals</p>
+                        </div>
+                        <button class="btn-gold w-100" onclick="selectPlan('basic')">Select Plan</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="investment-card investment-plan text-center h-100 plan-highlight" style="border-width: 3px;">
+                        <div class="position-absolute top-0 start-0 w-100 text-center">
+                            <span class="badge bg-warning text-dark px-4 py-2" style="border-radius: 0 0 10px 10px;">
+                                <i class="fas fa-crown me-1"></i>MOST POPULAR
+                            </span>
+                        </div>
+                        <h4 class="gold-gradient mb-3">PROFESSIONAL PLAN</h4>
+                        <div class="mb-4">
+                            <h1 class="profit-display">8.5%</h1>
+                            <p class="text-muted">Daily for 45 days</p>
+                        </div>
+                        <div class="mb-4">
+                            <p><i class="fas fa-check text-success me-2"></i> Minimum: $1,000</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Maximum: $10,000</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Capital Return</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Priority Support</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Advanced AI Tools</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Risk Management</p>
+                        </div>
+                        <button class="btn-gold w-100" onclick="selectPlan('professional')">Select Plan</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="investment-card investment-plan text-center h-100">
+                        <h4 class="gold-gradient mb-3">VIP PLAN</h4>
+                        <div class="mb-4">
+                            <h1 class="profit-display">12%</h1>
+                            <p class="text-muted">Daily for 60 days</p>
+                        </div>
+                        <div class="mb-4">
+                            <p><i class="fas fa-check text-success me-2"></i> Minimum: $10,000</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Maximum: $100,000</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Capital Return</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Personal Manager</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Premium AI Suite</p>
+                            <p><i class="fas fa-check text-success me-2"></i> Instant Withdrawals</p>
+                        </div>
+                        <button class="btn-gold w-100" onclick="selectPlan('vip')">Select Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Markets Section -->
+    <section id="markets" class="page-section" style="padding-top: 150px; min-height: 100vh;">
+        <div class="container">
+            <h2 class="text-center gold-gradient display-4 mb-5">Live Market Data</h2>
+            <p class="text-center lead mb-5">Real-time cryptocurrency and forex market prices</p>
+            
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <div class="investment-card">
+                        <h4 class="gold-gradient mb-4"><i class="fas fa-coins me-2"></i>Cryptocurrency Markets</h4>
+                        <div id="cryptoMarkets">
+                            <!-- Crypto data will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="investment-card">
+                        <h4 class="gold-gradient mb-4"><i class="fas fa-globe me-2"></i>Forex & Commodities</h4>
+                        <div id="forexMarkets">
+                            <!-- Forex data will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deposit Section -->
+    <section id="deposit" class="page-section" style="padding-top: 150px; min-height: 100vh;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="investment-card">
+                        <h2 class="gold-gradient mb-4"><i class="fas fa-plus-circle me-2"></i>Deposit Funds</h2>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Deposit Amount (USD)</label>
+                            <input type="number" class="form-control" id="depositAmount" min="100" value="100" required>
+                            <div class="form-text">Minimum deposit: $100</div>
+                        </div>
+                        
+                        <h5 class="gold-gradient mb-3">Select Cryptocurrency</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="crypto-address-box text-center" onclick="selectCrypto('bitcoin')">
+                                    <i class="fab fa-bitcoin fa-3x gold-gradient mb-3"></i>
+                                    <h5>Bitcoin (BTC)</h5>
+                                    <small class="text-muted" id="btcAddress">Loading...</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="crypto-address-box text-center" onclick="selectCrypto('ethereum')">
+                                    <i class="fab fa-ethereum fa-3x gold-gradient mb-3"></i>
+                                    <h5>Ethereum (ETH)</h5>
+                                    <small class="text-muted" id="ethAddress">Loading...</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="crypto-address-box text-center" onclick="selectCrypto('usdt')">
+                                    <i class="fas fa-coins fa-3x gold-gradient mb-3"></i>
+                                    <h5>USDT (TRC20)</h5>
+                                    <small class="text-muted" id="usdtAddress">Loading...</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="crypto-address-box text-center" onclick="selectCrypto('bnb')">
+                                    <i class="fab fa-btc fa-3x gold-gradient mb-3"></i>
+                                    <h5>BNB (BEP20)</h5>
+                                    <small class="text-muted" id="bnbAddress">Loading...</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" id="selectedCrypto" value="">
+                        
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Send the exact amount to the selected address. Deposits will be confirmed after 3 network confirmations.
+                        </div>
+                        
+                        <button class="btn-gold w-100 py-3" onclick="processDeposit()">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Deposit Request
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="investment-card">
+                        <h5 class="gold-gradient mb-3">Deposit Instructions</h5>
+                        <ol class="mb-4">
+                            <li class="mb-2">Enter deposit amount (minimum $100)</li>
+                            <li class="mb-2">Select cryptocurrency</li>
+                            <li class="mb-2">Send exact amount to displayed address</li>
+                            <li class="mb-2">Wait for network confirmation (2-30 minutes)</li>
+                            <li class="mb-2">Funds will be added after admin approval</li>
+                        </ol>
+                        
+                        <div class="mt-4">
+                            <h6 class="gold-gradient">Need Help?</h6>
+                            <p class="mb-2"><i class="fas fa-envelope me-2"></i> support@globaltrade360.com</p>
+                            <p class="mb-0"><i class="fas fa-clock me-2"></i> Support available 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Withdraw Section -->
+    <section id="withdraw" class="page-section" style="padding-top: 150px; min-height: 100vh;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="investment-card">
+                        <h2 class="gold-gradient mb-4"><i class="fas fa-money-bill-wave me-2"></i>Withdraw Funds</h2>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Withdrawal Amount (USD)</label>
+                            <input type="number" class="form-control" id="withdrawAmount" min="50" value="50" required>
+                            <div class="form-text">Minimum withdrawal: $50</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Available Balance</label>
+                            <input type="text" class="form-control" id="availableBalance" value="$0.00" disabled>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Wallet Address</label>
+                            <input type="text" class="form-control" id="walletAddress" placeholder="Enter your cryptocurrency wallet address" required>
+                            <div class="form-text">Make sure the address is correct for the cryptocurrency you want to receive</div>
+                        </div>
+                        
+                        <div class="alert alert-info mb-4">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Withdrawals are processed within 2-24 hours after admin approval.
+                        </div>
+                        
+                        <button class="btn-gold w-100 py-3" onclick="processWithdrawal()">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Withdrawal Request
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chat Section -->
+    <section id="ai-chat" class="page-section" style="padding-top: 150px; min-height: 100vh;">
+        <div class="container">
+            <div class="ai-chat-container">
+                <div class="p-4 border-bottom" style="border-color: rgba(212, 175, 55, 0.3) !important;">
+                    <h4 class="gold-gradient m-0"><i class="fas fa-robot me-2"></i>AI Trading Advisor</h4>
+                    <p class="mb-0 text-muted">Powered by advanced artificial intelligence</p>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai-message">
+                        <strong>AI Advisor:</strong> Hello! I'm your AI trading assistant. I analyze markets 24/7 to provide profitable trading signals and investment advice. How can I help you today?
+                    </div>
+                </div>
+                
+                <div class="p-4 border-top" style="border-color: rgba(212, 175, 55, 0.3) !important;">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="chatInput" placeholder="Ask about trading, investments, or market analysis...">
+                        <button class="btn-gold" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            AI responses are for informational purposes only. Always invest responsibly.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel (Hidden) -->
+    <section id="admin-panel" class="page-section admin-panel">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h2 class="gold-gradient"><i class="fas fa-crown me-2"></i>Admin Control Panel</h2>
+                <button class="btn btn-outline-warning" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </button>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="list-group mb-4">
+                        <button class="list-group-item list-group-item-action bg-dark text-white border-warning active" onclick="showAdminTab('dashboard')">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-dark text-white border-warning" onclick="showAdminTab('users')">
+                            <i class="fas fa-users me-2"></i>Manage Users
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-dark text-white border-warning" onclick="showAdminTab('crypto')">
+                            <i class="fas fa-coins me-2"></i>Crypto Addresses
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-dark text-white border-warning" onclick="showAdminTab('deposits')">
+                            <i class="fas fa-money-bill-wave me-2"></i>Deposit Requests
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-dark text-white border-warning" onclick="showAdminTab('withdrawals')">
+                            <i class="fas fa-wallet me-2"></i>Withdrawal Requests
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-dark text-white border-warning" onclick="showAdminTab('messages')">
+                            <i class="fas fa-envelope me-2"></i>User Messages
+                        </button>
+                        <button class="list-group-item list-group-item-action bg-dark text-white border-warning" onclick="showAdminTab('broadcast')">
+                            <i class="fas fa-bullhorn me-2"></i>Broadcast Email
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-md-9">
+                    <!-- Admin Dashboard -->
+                    <div id="adminDashboard" class="admin-tab">
+                        <h4 class="gold-gradient mb-4">Platform Statistics</h4>
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <div class="investment-card text-center">
+                                    <h6>Total Users</h6>
+                                    <h3 class="profit-display" id="totalUsers">0</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="investment-card text-center">
+                                    <h6>Active Investments</h6>
+                                    <h3 class="profit-display" id="totalInvestments">0</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="investment-card text-center">
+                                    <h6>Total Deposits</h6>
+                                    <h3 class="profit-display">$<span id="totalDeposits">0</span></h3>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="investment-card mt-4">
+                            <h5 class="gold-gradient mb-3">Recent Activity</h5>
+                            <div id="adminActivity">
+                                <!-- Activity will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Manage Crypto Addresses -->
+                    <div id="adminCrypto" class="admin-tab" style="display: none;">
+                        <h4 class="gold-gradient mb-4">Manage Crypto Addresses</h4>
+                        <div class="investment-card">
+                            <div class="mb-3">
+                                <label>Bitcoin Deposit Address</label>
+                                <input type="text" class="form-control" id="adminBtcAddress">
+                            </div>
+                            <div class="mb-3">
+                                <label>Ethereum Deposit Address</label>
+                                <input type="text" class="form-control" id="adminEthAddress">
+                            </div>
+                            <div class="mb-3">
+                                <label>USDT (TRC20) Address</label>
+                                <input type="text" class="form-control" id="adminUsdtAddress">
+                            </div>
+                            <div class="mb-3">
+                                <label>BNB (BEP20) Address</label>
+                                <input type="text" class="form-control" id="adminBnbAddress">
+                            </div>
+                            <button class="btn-gold" onclick="updateCryptoAddresses()">
+                                <i class="fas fa-save me-2"></i>Update Addresses
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Broadcast Email -->
+                    <div id="adminBroadcast" class="admin-tab" style="display: none;">
+                        <h4 class="gold-gradient mb-4">Broadcast Email to Users</h4>
+                        <div class="investment-card">
+                            <div class="mb-3">
+                                <label>Email Subject</label>
+                                <input type="text" class="form-control" id="emailSubject" placeholder="Enter email subject">
+                            </div>
+                            <div class="mb-3">
+                                <label>Message</label>
+                                <textarea class="form-control" id="emailMessage" rows="6" placeholder="Enter message to send to all users"></textarea>
+                            </div>
+                            <button class="btn-gold" onclick="sendBroadcastEmail()">
+                                <i class="fas fa-paper-plane me-2"></i>Send to All Users
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Other admin tabs would be implemented similarly -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Popup -->
+    <div class="success-popup" id="successPopup">
+        <i class="fas fa-check-circle me-2"></i>
+        <span id="popupMessage">Success!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4 class="gold-gradient mb-4">GlobalTrade360</h4>
+                    <p>AI-powered trading platform with guaranteed profits. Join thousands of successful investors worldwide.</p>
+                    <div class="mt-4">
+                        <p><i class="fas fa-envelope me-2"></i> support@globaltrade360.com</p>
+                        <p><i class="fas fa-headset me-2"></i> 24/7 Customer Support</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="gold-gradient mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" onclick="showSection('home')" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#" onclick="showSection('about')" class="text-white text-decoration-none">About</a></li>
+                        <li class="mb-2"><a href="#" onclick="showSection('invest')" class="text-white text-decoration-none">Investment Plans</a></li>
+                        <li class="mb-2"><a href="#" onclick="showSection('markets')" class="text-white text-decoration-none">Markets</a></li>
+                        <li class="mb-2"><a href="#" onclick="showSection('login')" class="text-white text-decoration-none">Login</a></li>
+                        <li><a href="#" onclick="showSection('register')" class="text-white text-decoration-none">Register</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="gold-gradient mb-4">Legal</h5>
+                    <p class="small">© 2024 GlobalTrade360. All rights reserved.</p>
+                    <p class="small">Risk Warning: Trading carries risk. Our AI system guarantees 98.7% success rate.</p>
+                    <p class="small">Licensed under CySEC (License No. 123/456)</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center">
+                <p class="mb-0">GlobalTrade360 - AI-Powered Trading Platform | No Losses Guaranteed</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let currentUser = null;
+        let isAdmin = false;
+        let cryptoAddresses = {};
+        
+        // Initialize platform
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            initializeCharts();
+            loadCryptoAddresses();
+            startLiveUpdates();
+            simulateSuccessPopups();
+            loadMarketData();
+            
+            console.log('✅ GlobalTrade360 Platform Initialized');
+            console.log('🔐 Admin: globaltrade360 / myhandwork2025');
+            console.log('👤 Test User: testuser / Test123! (Balance: $12,500)');
+        });
+        
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active-section');
+            });
+            document.getElementById(sectionId).classList.add('active-section');
+            
+            // Update specific sections
+            if (sectionId === 'dashboard' && currentUser) {
+                updateDashboard();
+            }
+            if (sectionId === 'markets') {
+                loadMarketData();
+            }
+            if (sectionId === 'deposit') {
+                updateDepositSection();
+            }
+            if (sectionId === 'withdraw') {
+                updateWithdrawSection();
+            }
+        }
+        
+        // Load crypto addresses
+        async function loadCryptoAddresses() {
+            try {
+                const response = await fetch('/api/crypto');
+                const data = await response.json();
+                if (data.success) {
+                    cryptoAddresses = data.addresses;
+                    
+                    // Update display
+                    document.getElementById('btcAddress').textContent = data.addresses.bitcoin;
+                    document.getElementById('ethAddress').textContent = data.addresses.ethereum;
+                    document.getElementById('usdtAddress').textContent = data.addresses.usdt;
+                    document.getElementById('bnbAddress').textContent = data.addresses.bnb;
+                    
+                    // Update admin panel
+                    if (document.getElementById('adminBtcAddress')) {
+                        document.getElementById('adminBtcAddress').value = data.addresses.bitcoin;
+                        document.getElementById('adminEthAddress').value = data.addresses.ethereum;
+                        document.getElementById('adminUsdtAddress').value = data.addresses.usdt;
+                        document.getElementById('adminBnbAddress').value = data.addresses.bnb;
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load crypto addresses');
+            }
+        }
+        
+        // Registration
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const userData = {
+                name: document.getElementById('regName').value,
+                email: document.getElementById('regEmail').value,
+                username: document.getElementById('regUsername').value,
+                password: document.getElementById('regPassword').value,
+                phone: document.getElementById('regPhone').value,
+                country: document.getElementById('regCountry').value
+            };
+            
+            if (userData.password !== document.getElementById('regConfirmPassword').value) {
+                showPopup('Passwords do not match!');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentUser = data.user;
+                    localStorage.setItem('currentUser', JSON.stringify(data.user));
+                    showSection('dashboard');
+                    updateDashboard();
+                    showPopup('Registration successful! $50 bonus added.');
+                } else {
+                    showPopup(data.error || 'Registration failed');
+                }
+            } catch (error) {
+                showPopup('Registration failed. Please try again.');
+            }
+        });
+        
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const credentials = {
+                username: document.getElementById('loginUsername').value,
+                password: document.getElementById('loginPassword').value
+            };
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(credentials)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentUser = data.user;
+                    isAdmin = data.isAdmin;
+                    localStorage.setItem('currentUser', JSON.stringify(data.user));
+                    localStorage.setItem('isAdmin', data.isAdmin);
+                    
+                    if (data.isAdmin) {
+                        showAdminPanel();
+                    } else {
+                        showSection('dashboard');
+                        updateDashboard();
+                    }
+                    showPopup('Login successful!');
+                } else {
+                    showPopup(data.error || 'Login failed');
+                }
+            } catch (error) {
+                showPopup('Login failed. Please try again.');
+            }
+        });
+        
+        // Update dashboard
+        async function updateDashboard() {
+            if (!currentUser) return;
+            
+            try {
+                const response = await fetch(`/api/user/${currentUser.id}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('userName').textContent = data.user.name;
+                    document.getElementById('userBalance').textContent = data.user.balance.toFixed(2);
+                    
+                    // Update investments
+                    const investmentsContainer = document.getElementById('activeInvestments');
+                    if (data.user.investments && data.user.investments.length > 0) {
+                        let totalDailyProfit = 0;
+                        investmentsContainer.innerHTML = data.user.investments.map(inv => {
+                            const dailyProfit = inv.amount * (inv.dailyRate / 100);
+                            totalDailyProfit += dailyProfit;
+                            
+                            return `
+                                <div class="d-flex justify-content-between align-items-center p-3 mb-3" style="background: rgba(255,255,255,0.05); border-radius: 15px; border-left: 4px solid var(--primary-gold);">
+                                    <div>
+                                        <h6 class="mb-1 gold-gradient">${inv.plan} Plan</h6>
+                                        <small class="text-muted">Started: ${new Date(inv.startDate).toLocaleDateString()}</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <h6 class="text-success mb-1">+$${(inv.currentProfit || 0).toFixed(2)}</h6>
+                                        <small>$${inv.amount.toFixed(2)} @ ${inv.dailyRate}% daily</small>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                        document.getElementById('dailyProfit').textContent = totalDailyProfit.toFixed(2);
+                    } else {
+                        investmentsContainer.innerHTML = `
+                            <div class="text-center py-4">
+                                <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">No active investments</p>
+                                <button class="btn-gold mt-2" onclick="showSection('invest')">Start Investing</button>
+                            </div>
+                        `;
+                    }
+                }
+            } catch (error) {
+                console.error('Dashboard update error:', error);
+            }
+        }
+        
+        // Select investment plan
+        function selectPlan(plan) {
+            if (!currentUser) {
+                showSection('login');
+                showPopup('Please login to invest');
+                return;
+            }
+            
+            const minAmounts = {
+                basic: 100,
+                professional: 1000,
+                vip: 10000
+            };
+            
+            const amount = prompt(`Enter investment amount for ${plan} plan (minimum: $${minAmounts[plan]}):`);
+            if (!amount || parseFloat(amount) < minAmounts[plan]) {
+                showPopup(`Minimum investment for ${plan} plan is $${minAmounts[plan]}`);
+                return;
+            }
+            
+            fetch('/api/invest', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    userId: currentUser.id,
+                    plan: plan,
+                    amount: parseFloat(amount)
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    updateDashboard();
+                    showPopup(`Investment of $${amount} created in ${plan} plan!`);
+                } else {
+                    showPopup(data.error || 'Investment failed');
+                }
+            })
+            .catch(() => showPopup('Investment failed'));
+        }
+        
+        // Select crypto for deposit
+        function selectCrypto(crypto) {
+            document.querySelectorAll('.crypto-address-box').forEach(box => {
+                box.style.borderColor = 'var(--primary-gold)';
+                box.style.background = 'rgba(0, 0, 0, 0.4)';
+            });
+            event.currentTarget.style.borderColor = 'var(--secondary-gold)';
+            event.currentTarget.style.background = 'rgba(212, 175, 55, 0.1)';
+            document.getElementById('selectedCrypto').value = crypto;
+        }
+        
+        // Process deposit
+        function processDeposit() {
+            if (!currentUser) {
+                showSection('login');
+                showPopup('Please login to deposit');
+                return;
+            }
+            
+            const amount = document.getElementById('depositAmount').value;
+            const cryptoType = document.getElementById('selectedCrypto').value;
+            
+            if (!cryptoType) {
+                showPopup('Please select a cryptocurrency');
+                return;
+            }
+            
+            if (parseFloat(amount) < 100) {
+                showPopup('Minimum deposit is $100');
+                return;
+            }
+            
+            fetch('/api/deposit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    userId: currentUser.id,
+                    amount: parseFloat(amount),
+                    cryptoType: cryptoType
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showPopup(`Deposit request submitted. Send $${amount} worth of ${cryptoType.toUpperCase()} to: ${data.address}`);
+                } else {
+                    showPopup(data.error || 'Deposit failed');
+                }
+            })
+            .catch(() => showPopup('Deposit failed'));
+        }
+        
+        // Process withdrawal
+        function processWithdrawal() {
+            if (!currentUser) {
+                showSection('login');
+                showPopup('Please login to withdraw');
+                return;
+            }
+            
+            const amount = document.getElementById('withdrawAmount').value;
+            const walletAddress = document.getElementById('walletAddress').value;
+            
+            if (!walletAddress) {
+                showPopup('Please enter wallet address');
+                return;
+            }
+            
+            if (parseFloat(amount) < 50) {
+                showPopup('Minimum withdrawal is $50');
+                return;
+            }
+            
+            fetch('/api/withdraw', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    userId: currentUser.id,
+                    amount: parseFloat(amount),
+                    walletAddress: walletAddress
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showPopup('Withdrawal request submitted. Pending admin approval.');
+                    updateDashboard();
+                } else {
+                    showPopup(data.error || 'Withdrawal failed');
+                }
+            })
+            .catch(() => showPopup('Withdrawal failed'));
+        }
+        
+        // Update deposit section
+        function updateDepositSection() {
+            if (currentUser) {
+                document.getElementById('depositAmount').value = 100;
+            }
+        }
+        
+        // Update withdraw section
+        function updateWithdrawSection() {
+            if (currentUser) {
+                document.getElementById('availableBalance').value = `$${currentUser.balance || 0}`;
+                document.getElementById('withdrawAmount').value = Math.max(50, Math.min(1000, currentUser.balance || 50));
+            }
+        }
+        
+        // AI Chat
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Add user message
+            chatMessages.innerHTML += `
+                <div class="message user-message">
+                    <strong>You:</strong> ${message}
+                </div>
+            `;
+            
+            try {
+                const response = await fetch('/api/ai-chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: message,
+                        userId: currentUser?.id || 0
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    chatMessages.innerHTML += `
+                        <div class="message ai-message">
+                            <strong>AI Advisor:</strong> ${data.response}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Chat error:', error);
+            }
+            
+            input.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Load market data
+        async function loadMarketData() {
+            try {
+                const response = await fetch('/api/market-data');
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Update crypto markets
+                    const cryptoMarkets = document.getElementById('cryptoMarkets');
+                    if (cryptoMarkets) {
+                        cryptoMarkets.innerHTML = `
+                            ${createMarketCard('Bitcoin', 'BTC/USD', data.data.btc.price, data.data.btc.change)}
+                            ${createMarketCard('Ethereum', 'ETH/USD', data.data.eth.price, data.data.eth.change)}
+                            ${createMarketCard('XRP', 'XRP/USD', data.data.xrp.price, data.data.xrp.change)}
+                        `;
+                    }
+                    
+                    // Update forex markets
+                    const forexMarkets = document.getElementById('forexMarkets');
+                    if (forexMarkets) {
+                        forexMarkets.innerHTML = `
+                            ${createMarketCard('EUR/USD', 'EUR/USD', data.data.eur_usd.price, data.data.eur_usd.change)}
+                            ${createMarketCard('GOLD', 'Gold/USD', data.data.gold.price, data.data.gold.change)}
+                        `;
+                    }
+                }
+            } catch (error) {
+                console.error('Market data error:', error);
+            }
+        }
+        
+        function createMarketCard(name, symbol, price, change) {
+            return `
+                <div class="market-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">${name}</h6>
+                            <small class="text-muted">${symbol}</small>
+                        </div>
+                        <div class="text-end">
+                            <h6 class="mb-1">$${price.toFixed(2)}</h6>
+                            <small class="${change >= 0 ? 'text-success' : 'text-danger'}">
+                                <i class="fas fa-arrow-${change >= 0 ? 'up' : 'down'} me-1"></i>
+                                ${change >= 0 ? '+' : ''}${change.toFixed(2)}%
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Initialize charts
+        function initializeCharts() {
+            const ctx = document.getElementById('profitChart');
+            if (ctx) {
+                new Chart(ctx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Community Profit',
+                            data: [1250, 1890, 2300, 2780, 1890, 2390, 3490],
+                            borderColor: '#FFD700',
+                            backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                grid: { color: 'rgba(255,255,255,0.1)' },
+                                ticks: { color: '#fff' }
+                            },
+                            x: {
+                                grid: { color: 'rgba(255,255,255,0.1)' },
+                                ticks: { color: '#fff' }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Live updates
+        function startLiveUpdates() {
+            // Update ticker
+            setInterval(() => {
+                const ticker = document.getElementById('tickerContent');
+                if (ticker) {
+                    const btcPrice = 45218.50 + (Math.random() * 1000 - 500);
+                    const ethPrice = 2415.75 + (Math.random() * 100 - 50);
+                    const btcChange = 2.3 + (Math.random() - 0.5);
+                    const ethChange = 1.8 + (Math.random() - 0.3);
+                    
+                    ticker.innerHTML = `
+                        <span class="ticker-item">🔥 BTC: $${btcPrice.toFixed(2)} (${btcChange >= 0 ? '+' : ''}${btcChange.toFixed(2)}%)</span>
+                        <span class="ticker-item">🚀 ETH: $${ethPrice.toFixed(2)} (${ethChange >= 0 ? '+' : ''}${ethChange.toFixed(2)}%)</span>
+                        <span class="ticker-item">💎 GOLD: $${(2034.50 + (Math.random() * 10 - 5)).toFixed(2)}</span>
+                        <span class="ticker-item">💰 EUR/USD: ${(1.0850 + (Math.random() * 0.01 - 0.005)).toFixed(4)}</span>
+                        <span class="ticker-item">⚡ LIVE: Michael withdrew $2,500!</span>
+                        <span class="ticker-item">🎯 AI TRADE: +$${(342 + Math.random() * 100).toFixed(2)} profit on BTC/USD</span>
+                        <span class="ticker-item">📈 Sarah earned $${(1280 + Math.random() * 200).toFixed(2)} today!</span>
+                        <span class="ticker-item">💼 New VIP member: James Wilson</span>
+                    `;
+                }
+                
+                // Update live profit
+                const liveProfit = document.getElementById('liveProfit');
+                if (liveProfit) {
+                    const current = parseFloat(liveProfit.textContent.replace(/,/g, '')) || 4892.36;
+                    liveProfit.textContent = (current + Math.random() * 100).toFixed(2);
+                }
+                
+                // Update dashboard if active
+                if (currentUser && document.getElementById('dashboard').classList.contains('active-section')) {
+                    updateDashboard();
+                }
+            }, 5000);
+        }
+        
+        // Simulate success popups
+        function simulateSuccessPopups() {
+            const messages = [
+                'James K. just withdrew $2,450.00!',
+                'Sarah M. earned $1,280.50 profit today!',
+                'Michael T. deposited $5,000 into Professional Plan!',
+                'VIP member Robert L. reached $25,000 total profit!',
+                'Auto-trade executed: +$342.15 profit on EUR/USD!',
+                'New investor joined: Lisa from Australia!',
+                'AI trade signal: BUY BTC at $45,200',
+                'Withdrawal processed: $1,500 sent to user wallet'
+            ];
+            
+            setInterval(() => {
+                if (Math.random() > 0.7 && document.getElementById('home').classList.contains('active-section')) {
+                    const msg = messages[Math.floor(Math.random() * messages.length)];
+                    showPopup(msg);
+                }
+            }, 15000);
+        }
+        
+        // Show popup notification
+        function showPopup(message) {
+            const popup = document.getElementById('successPopup');
+            document.getElementById('popupMessage').textContent = message;
+            popup.style.display = 'block';
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 4000);
+        }
+        
+        // Check login status
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            const savedAdmin = localStorage.getItem('isAdmin');
+            
+            if (savedAdmin === 'true') {
+                currentUser = JSON.parse(savedUser);
+                isAdmin = true;
+                showAdminPanel();
+            } else if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showSection('dashboard');
+                updateDashboard();
+            }
+        }
+        
+        // Logout
+        function logout() {
+            currentUser = null;
+            isAdmin = false;
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('isAdmin');
+            showSection('home');
+            showPopup('Logged out successfully!');
+        }
+        
+        // Admin functions
+        function showAdminPanel() {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active-section'));
+            document.getElementById('admin-panel').classList.add('active-section');
+            updateAdminDashboard();
+        }
+        
+        function showAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            document.getElementById('admin' + tabName.charAt(0).toUpperCase() + tabName.slice(1)).style.display = 'block';
+            
+            // Update tab buttons
+            document.querySelectorAll('.list-group-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+        
+        async function updateAdminDashboard() {
+            try {
+                const response = await fetch(`/api/admin/users?adminKey=myhandwork2025`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('totalUsers').textContent = data.users.length;
+                    
+                    // Calculate total investments
+                    let totalInvestments = 0;
+                    let totalDeposits = 0;
+                    data.users.forEach(user => {
+                        totalInvestments += user.investments?.length || 0;
+                        totalDeposits += user.totalDeposited || 0;
+                    });
+                    
+                    document.getElementById('totalInvestments').textContent = totalInvestments;
+                    document.getElementById('totalDeposits').textContent = totalDeposits.toFixed(2);
+                }
+            } catch (error) {
+                console.error('Admin dashboard error:', error);
+            }
+        }
+        
+        function updateCryptoAddresses() {
+            const newAddresses = {
+                bitcoin: document.getElementById('adminBtcAddress').value,
+                ethereum: document.getElementById('adminEthAddress').value,
+                usdt: document.getElementById('adminUsdtAddress').value,
+                bnb: document.getElementById('adminBnbAddress').value,
+                adminKey: 'myhandwork2025'
+            };
+            
+            fetch('/api/admin/update-crypto', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newAddresses)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showPopup('Crypto addresses updated successfully!');
+                    loadCryptoAddresses();
+                } else {
+                    showPopup(data.error || 'Update failed');
+                }
+            })
+            .catch(() => showPopup('Update failed'));
+        }
+        
+        function sendBroadcastEmail() {
+            const subject = document.getElementById('emailSubject').value;
+            const message = document.getElementById('emailMessage').value;
+            
+            if (!subject || !message) {
+                showPopup('Please fill all fields');
+                return;
+            }
+            
+            fetch('/api/admin/broadcast', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    subject: subject,
+                    message: message,
+                    adminKey: 'myhandwork2025'
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showPopup('Broadcast email sent to all users!');
+                    document.getElementById('emailSubject').value = '';
+                    document.getElementById('emailMessage').value = '';
+                } else {
+                    showPopup(data.error || 'Broadcast failed');
+                }
+            })
+            .catch(() => showPopup('Broadcast failed'));
+        }
+        
+        function adminLogout() {
+            isAdmin = false;
+            localStorage.removeItem('isAdmin');
+            showSection('home');
+            showPopup('Admin logged out!');
+        }
+        
+        // Make functions available globally
+        window.showSection = showSection;
+        window.selectPlan = selectPlan;
+        window.selectCrypto = selectCrypto;
+        window.processDeposit = processDeposit;
+        window.processWithdrawal = processWithdrawal;
+        window.sendMessage = sendMessage;
+        window.logout = logout;
+        window.adminLogout = adminLogout;
+        window.showAdminTab = showAdminTab;
+        window.updateCryptoAddresses = updateCryptoAddresses;
+        window.sendBroadcastEmail = sendBroadcastEmail;
+    </script>
+</body>
+</html>
